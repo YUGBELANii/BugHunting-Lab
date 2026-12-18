@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TinyCart — a BugHunt Lab training storefront.">
+  <title>TinyCart · BugHunt Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="TinyCart home">
+      <span class="brand-mark">T</span>
+      <span><strong>TinyCart</strong><small>BugHunt Lab · Challenge 01</small></span>
+    </a>
+    <button class="cart-button" id="cart-toggle" type="button" aria-controls="cart-panel">
+      Cart <span id="cart-count" class="count">0</span>
+    </button>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">THE LITTLE STORE</p>
+      <h1>Find your everyday essentials.</h1>
+      <p class="muted">A tiny storefront for a little debugging adventure.</p>
+    </section>
+
+    <section class="toolbar" aria-label="Product tools">
+      <label class="search-wrap">
+        <span class="sr-only">Search products</span>
+        <input id="search" type="search" placeholder="Search products..." autocomplete="off">
+      </label>
+      <label class="filter-wrap">
+        <span class="sr-only">Filter products</span>
+        <select id="category">
+          <option value="all">All categories</option>
+          <option value="food">Food</option>
+          <option value="drink">Drinks</option>
+          <option value="gear">Gear</option>
+        </select>
+      </label>
+    </section>
+
+    <p id="result-summary" class="result-summary" aria-live="polite"></p>
+    <section id="products" class="product-grid" aria-label="Products"></section>
+
+    <section id="cart-panel" class="cart-panel" aria-labelledby="cart-title" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR SELECTION</p><h2 id="cart-title">Shopping cart</h2></div>
+        <button id="close-cart" class="text-button" type="button">Close</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-total"><span>Total</span><strong id="cart-total">₹0.00</strong></div>
+      <button id="checkout" class="primary-button full-width" type="button">Continue to checkout</button>
+      <p id="cart-message" class="message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>Training environment only · No real orders or payments</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
